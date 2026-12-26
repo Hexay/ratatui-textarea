@@ -109,15 +109,18 @@ impl Search {
         // Search current line before cursor
         if col > 0 || match_cursor {
             let start_col = if match_cursor { col } else { col - 1 };
-            if let Some((i, _)) = current_line.char_indices().nth(start_col) {
-                if let Some(m) = pat
-                    .find_iter(current_line)
-                    .take_while(|m| m.start() <= i)
-                    .last()
-                {
-                    let col = current_line[..m.start()].chars().count();
-                    return Some((row, col));
-                }
+            let i = current_line
+                .char_indices()
+                .nth(start_col)
+                .map(|(i, _)| i)
+                .unwrap_or(current_line.len());
+            if let Some(m) = pat
+                .find_iter(current_line)
+                .take_while(|m| m.start() <= i)
+                .last()
+            {
+                let col = current_line[..m.start()].chars().count();
+                return Some((row, col));
             }
         }
 

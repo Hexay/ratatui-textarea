@@ -106,6 +106,17 @@ fn accept_cursor_position() {
 }
 
 #[test]
+fn search_back_at_end_of_line() {
+    for match_cursor in [true, false] {
+        let mut textarea = TextArea::from(["foo", "x foo y foo"]);
+        textarea.set_search_pattern("foo").unwrap();
+        textarea.move_cursor(CursorMove::Jump(1, 11));
+        assert!(textarea.search_back(match_cursor));
+        assert_eq!(textarea.cursor(), (1, 8));
+    }
+}
+
+#[test]
 fn set_search_pattern() {
     let mut textarea = TextArea::from(["foo"]);
 
