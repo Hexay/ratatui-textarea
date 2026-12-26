@@ -655,6 +655,17 @@ fn test_delete_str_within_line() {
 }
 
 #[test]
+fn test_paste_after_deleting_too_many_chars() {
+    let mut t = TextArea::from(["ab", "cd"]);
+    t.move_cursor(CursorMove::Jump(1, 0));
+    assert!(t.delete_str(10));
+    assert_eq!(t.yank_text(), "cd");
+    assert_eq!(t.lines(), ["ab", ""]);
+    assert!(t.paste());
+    assert_eq!(t.lines(), ["ab", "cd"]);
+}
+
+#[test]
 fn test_delete_str_multiple_lines() {
     #[rustfmt::skip]
     let tests = [

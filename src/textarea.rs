@@ -900,7 +900,7 @@ impl<'a> TextArea<'a> {
         }
 
         if should_yank {
-            self.yank = YankText::Chunk(deleted.clone());
+            self.yank = deleted.clone().into();
         }
 
         let edit = if deleted.len() == 1 {
